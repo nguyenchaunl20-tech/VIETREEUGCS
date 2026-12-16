@@ -156,11 +156,13 @@ export default function XmasGuessPage() {
           <div className="flex items-center justify-center gap-2 mb-3" style={{ color: GOLD }}>
             <span className="h-px w-10" style={{ background: GOLD }} />✦<span className="h-px w-10" style={{ background: GOLD }} />
           </div>
-          <p className="text-sm text-white/75 leading-relaxed">
-            Nhập mã tham gia và 4 số cuối SĐT đã đăng ký. Mỗi phiếu nhiệm vụ mở 1 gợi ý.
-            Từ khoá gồm {LEN} ký tự, đoán không giới hạn số lần{status?.startLabel ? ` (từ ${status.startLabel} đến hết ${status.endLabel})` : ""} — <b className="text-white">người đầu tiên đoán đúng</b> nhận quà đặc biệt
-            {status?.prize ? <> <span style={{ color: GOLD }}>{status.prize}</span></> : null}.
-          </p>
+          <ul className="text-sm text-white/80 leading-relaxed text-left space-y-1.5 max-w-md mx-auto">
+            <li>🔤 Từ khoá bí mật gồm <b className="text-white">{LEN} ký tự</b>, có tất cả <b className="text-white">5 gợi ý</b>.</li>
+            <li>🎟 Mỗi nhiệm vụ bạn hoàn thành và được BTC duyệt ĐẠT, mã tham gia của bạn <b className="text-white">tự động được cộng 1 phiếu hợp lệ</b>.</li>
+            <li>✨ Mỗi phiếu mở thêm 1 gợi ý: 1 phiếu = 1 gợi ý, đủ 5 phiếu = xem được cả 5 gợi ý.</li>
+            <li>🔑 Nhập mã tham gia + 4 số cuối SĐT đã đăng ký để vào game, đoán không giới hạn số lần{status?.startLabel ? ` (từ ${status.startLabel} đến hết ${status.endLabel})` : ""}.</li>
+            <li>🏆 <b className="text-white">Người đầu tiên đoán đúng</b> nhận quà đặc biệt{status?.prize ? <> <span style={{ color: GOLD }}>{status.prize}</span></> : null}, game tự khoá ngay.</li>
+          </ul>
         </div>
 
         {winner && (
