@@ -157,7 +157,7 @@ export default function XmasGuessPage() {
           </div>
           <p className="text-sm text-white/75 leading-relaxed">
             Nhập mã tham gia và 4 số cuối SĐT đã đăng ký. Mỗi phiếu nhiệm vụ mở 1 gợi ý.
-            Từ khoá gồm {LEN} ký tự, đoán không giới hạn số lần — <b className="text-white">người đầu tiên đoán đúng</b> nhận quà đặc biệt
+            Từ khoá gồm {LEN} ký tự, đoán không giới hạn số lần{status?.startLabel ? ` (từ ${status.startLabel} đến hết ${status.endLabel})` : ""} — <b className="text-white">người đầu tiên đoán đúng</b> nhận quà đặc biệt
             {status?.prize ? <> <span style={{ color: GOLD }}>{status.prize}</span></> : null}.
           </p>
         </div>
@@ -179,7 +179,11 @@ export default function XmasGuessPage() {
 
         {status && !status.open && !winner && (
           <div className="text-sm px-4 py-3 rounded-xl mb-5 text-center" style={{ background: "rgba(201,164,92,.15)", color: "#F3E3BF", border: `1px solid ${GOLD}55` }}>
-            🎄 Game đoán chữ sắp mở, bạn quay lại sau nhé!
+            {status.phase === "before"
+              ? `🎄 Game đoán chữ mở từ ${status.startLabel} đến hết ${status.endLabel}. Bạn vẫn có thể vào xem số phiếu của mình.`
+              : status.phase === "ended"
+                ? `Game đoán chữ đã kết thúc ngày ${status.endLabel}. Cảm ơn bạn đã tham gia!`
+                : "🎄 Game đoán chữ sắp mở, bạn quay lại sau nhé!"}
           </div>
         )}
 
@@ -227,7 +231,7 @@ export default function XmasGuessPage() {
                 <div key={i} className="flex items-start gap-2 text-sm rounded-lg px-3 py-2.5"
                   style={h ? { background: "#FFFFFF", border: `1px solid ${GOLD}`, color: "#1C1B1F" } : { background: "transparent", border: "1px dashed #D9CCB0", color: "#9A917F" }}>
                   {h ? <Gift size={15} className="mt-0.5 shrink-0" style={{ color: RED }} /> : <Lock size={14} className="mt-0.5 shrink-0" />}
-                  <div><span className="font-medium">Gợi ý {i + 1}:</span> {h || `cần ${i + 1} phiếu để mở`}</div>
+                  <div><span className="font-medium">Gợi ý {i + 1}:</span> {h || (status?.phase === "before" ? `mở từ ${status.startLabel}` : `cần ${i + 1} phiếu để mở`)}</div>
                 </div>
               ))}
             </div>
