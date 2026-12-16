@@ -10,10 +10,13 @@ import Header from "../components/Header";
 const RED = "#B3122E";
 const GREEN = "#0F766E";
 const LEN = 6;
-const STORE_KEY = "xmas_code";
+const STORE_KEY = "xmas_login";
 
 const ERRORS = {
   not_found: "Không tìm thấy mã tham gia này. Kiểm tra lại mã trong email nhé.",
+  pin_format: "Vui lòng nhập đúng 4 số cuối số điện thoại bạn đã đăng ký.",
+  pin_wrong: "Mã tham gia hoặc 4 số cuối SĐT chưa đúng.",
+  pin_locked: "Bạn nhập sai quá nhiều lần. Vui lòng thử lại sau 15 phút.",
   not_approved: "Mã của bạn chưa được duyệt nên chưa thể đoán. Vui lòng chờ BTC duyệt.",
   length: `Từ khoá gồm đúng ${LEN} ký tự (chữ hoặc số, không cần dấu).`,
   too_fast: "Bạn đoán nhanh quá, đợi vài giây rồi thử lại nhé.",
@@ -26,13 +29,15 @@ const ERRORS = {
 const norm = (s) =>
   String(s || "").toUpperCase().replace(/Đ/g, "D").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Z0-9]/g, "");
 
-function readStore() { try { return window.localStorage.getItem(STORE_KEY) || ""; } catch { return ""; } }
-function writeStore(v) { try { v ? window.localStorage.setItem(STORE_KEY, v) : window.localStorage.removeItem(STORE_KEY); } catch { /* */ } }
+function readStore() { try { return JSON.parse(window.localStorage.getItem(STORE_KEY) || "null"); } catch { return null; } }
+function writeStore(v) { try { v ? window.localStorage.setItem(STORE_KEY, JSON.stringify(v)) : window.localStorage.removeItem(STORE_KEY); } catch { /* */ } }
 
 export default function XmasGuessPage() {
   const [settings, setSettings] = useState({ companyName: "", logoDataUrl: null });
   const [status, setStatus] = useState(null);
   const [codeInput, setCodeInput] = useState("");
+  const [pinInput, setPinInput] = useState("");
+  const [pin, setPin] = useState("");
   const [player, setPlayer] = useState(null);
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState(null);
@@ -52,17 +57,18 @@ export default function XmasGuessPage() {
     } catch { /* */ }
   }, []);
 
-  const loadPlayer = useCallback(async (code) => {
+  const loadPlayer = useCallback(async (code, pinValue) => {
     setLoading(true);
     setMsg(null);
     try {
-      const r = await fetch(`/api/public/xmas?action=player&code=${encodeURIComponent(code)}`);
+      const r = await fetch(`/api/public/xmas?action=player&code=${encodeURIComponent(code)}&pin=${encodeURIComponent(pinValue)}`);
       const j = await r.json();
-      if (!j.ok) { setMsg({ type: "err", text: ERRORS[j.error] || "Có lỗi xảy ra, thử lại nhé." }); return; }
+      if (!j.ok) { setMsg({ type: "err", text: ERRORS[j.error] || "Có lỗi xảy ra, thử lại nhé." }); setPlayer(null); writeStore(null); return; }
       if (j.status) setStatus(j.status);
-      if (!j.found) { setMsg({ type: "err", text: ERRORS.not_found }); setPlayer(null); writeStore(""); return; }
+      if (!j.found) { setMsg({ type: "err", text: ERRORS.not_found }); setPlayer(null); writeStore(null); return; }
       setPlayer(j);
-      writeStore(j.code);
+      setPin(pinValue);
+      writeStore({ code: j.code, pin: pinValue });
     } catch {
       setMsg({ type: "err", text: ERRORS.network });
     } finally {
@@ -74,7 +80,7 @@ export default function XmasGuessPage() {
     fetch("/api/public/data").then((r) => r.json()).then((d) => d?.settings && setSettings(d.settings)).catch(() => {});
     loadStatus();
     const saved = readStore();
-    if (saved) { setCodeInput(saved); loadPlayer(saved); }
+    if (saved && saved.code && saved.pin) { setCodeInput(saved.code); loadPlayer(saved.code, saved.pin); }
   }, [loadStatus, loadPlayer]);
 
   // Theo dõi liên tục: có người thắng là cả trang báo ngay
@@ -93,7 +99,7 @@ export default function XmasGuessPage() {
       const r = await fetch("/api/public/xmas", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: player.code, word: w }),
+        body: JSON.stringify({ code: player.code, pin, word: w }),
       });
       const j = await r.json();
       if (j.status) setStatus(j.status);
@@ -116,7 +122,9 @@ export default function XmasGuessPage() {
     }
   };
 
-  const logout = () => { setPlayer(null); setCodeInput(""); setHistory([]); setMsg(null); writeStore(""); };
+  const logout = () => { setPlayer(null); setCodeInput(""); setPinInput(""); setPin(""); setHistory([]); setMsg(null); writeStore(null); };
+  const canLogin = codeInput.trim() && pinInput.length === 4;
+  const login = () => canLogin && loadPlayer(codeInput.trim(), pinInput);
   const tiles = norm(word).slice(0, LEN).padEnd(LEN, " ").split("");
 
   return (
@@ -130,7 +138,7 @@ export default function XmasGuessPage() {
           <Gift size={22} style={{ color: RED }} /> Quà đặc biệt – Đoán chữ
         </h1>
         <p className="text-sm text-slate-500 mb-5">
-          Nhập mã tham gia (XMAS…) để vào game. Mỗi phiếu nhiệm vụ mở 1 gợi ý. Đoán từ khoá gồm {LEN} ký tự,
+          Nhập mã tham gia (XMAS…) và 4 số cuối số điện thoại đã đăng ký để vào game. Mỗi phiếu nhiệm vụ mở 1 gợi ý. Đoán từ khoá gồm {LEN} ký tự,
           không giới hạn số lần. <b>Người đầu tiên đoán đúng sẽ nhận quà đặc biệt</b>{status?.prize ? `: ${status.prize}` : ""}.
         </p>
 
@@ -154,11 +162,14 @@ export default function XmasGuessPage() {
         )}
 
         {!player && (
-          <div className="flex gap-2 mb-4">
+          <div className="flex flex-wrap gap-2 mb-4">
             <input value={codeInput} onChange={(e) => setCodeInput(e.target.value)} placeholder="Mã tham gia, VD: XMAS012"
-              onKeyDown={(e) => e.key === "Enter" && codeInput.trim() && loadPlayer(codeInput.trim())}
-              className="flex-1 border border-[#E7E3DA] rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#5B4CFF] bg-white font-mono tracking-wide uppercase" />
-            <button disabled={loading || !codeInput.trim()} onClick={() => loadPlayer(codeInput.trim())}
+              onKeyDown={(e) => e.key === "Enter" && login()}
+              className="flex-1 min-w-[150px] border border-[#E7E3DA] rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#5B4CFF] bg-white font-mono tracking-wide uppercase" />
+            <input value={pinInput} onChange={(e) => setPinInput(e.target.value.replace(/\D/g, "").slice(0, 4))} placeholder="4 số cuối SĐT" inputMode="numeric"
+              onKeyDown={(e) => e.key === "Enter" && login()}
+              className="w-32 border border-[#E7E3DA] rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#5B4CFF] bg-white font-mono tracking-widest" />
+            <button disabled={loading || !canLogin} onClick={login}
               style={{ background: RED }} className="text-white px-5 py-2.5 rounded-lg flex items-center gap-1.5 disabled:opacity-50">
               <KeyRound size={15} /> Vào game
             </button>

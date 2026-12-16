@@ -28,6 +28,7 @@ async function callSheet(params, revalidateSeconds) {
   }
 }
 
+const cleanPin = (s) => String(s || "").replace(/\D/g, "").slice(0, 4);
 const cleanCode = (s) => String(s || "").trim().toUpperCase().replace(/\s+/g, "").slice(0, 20);
 
 export async function GET(req) {
@@ -40,7 +41,7 @@ export async function GET(req) {
   if (action === "player") {
     const code = cleanCode(searchParams.get("code"));
     if (!code) return NextResponse.json({ ok: true, found: false });
-    return NextResponse.json(await callSheet({ action: "player", code }));
+    return NextResponse.json(await callSheet({ action: "player", code, pin: cleanPin(searchParams.get("pin")) }));
   }
   return NextResponse.json({ ok: false, error: "unknown_action" }, { status: 400 });
 }
@@ -51,5 +52,5 @@ export async function POST(req) {
   const code = cleanCode(body.code);
   const word = String(body.word || "").slice(0, 30);
   if (!code || !word) return NextResponse.json({ ok: false, error: "missing" }, { status: 400 });
-  return NextResponse.json(await callSheet({ action: "guess", code, word }));
+  return NextResponse.json(await callSheet({ action: "guess", code, word, pin: cleanPin(body.pin) }));
 }
