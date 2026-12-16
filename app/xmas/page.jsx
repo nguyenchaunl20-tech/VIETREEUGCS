@@ -89,10 +89,11 @@ export default function XmasGuessPage() {
 
   // Theo dõi liên tục: có người thắng là cả trang báo ngay
   useEffect(() => {
-    if (winner) return undefined;
-    const t = setInterval(loadStatus, 8000);
+    // Chỉ theo dõi khi game đang mở và tab đang hiển thị, 20 giây/lần → ít gọi máy chủ
+    if (winner || !status?.open) return undefined;
+    const t = setInterval(() => { if (!document.hidden) loadStatus(); }, 20000);
     return () => clearInterval(t);
-  }, [winner, loadStatus]);
+  }, [winner, status?.open, loadStatus]);
 
   const submitGuess = async () => {
     const w = norm(word);

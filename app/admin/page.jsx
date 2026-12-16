@@ -9,6 +9,7 @@ import {
   Share2, Target, BarChart3, Users, ExternalLink, AlertTriangle, Sparkles, Bell,
 } from "lucide-react";
 import { deadlineOf, fmtVN, todayVN, daysBetween } from "../../lib/deadline";
+import XmasAdmin from "./XmasAdmin";
 import { FieldLabel, StatusPill, EmptyState, SampleLinksEditor, ProductOptionsEditor, ChannelFieldsEditor, FollowPagesEditor, parseFollowPages, STATUS } from "../components/ui";
 
 const ACCENT = "#5B4CFF";
@@ -96,6 +97,7 @@ const ALL_TABS = [
   { key: "results", label: "Kết quả Campaign", icon: BarChart3 },
   { key: "aggregate", label: "Bảng tổng hợp", icon: FileSpreadsheet },
   { key: "koc-check", label: "Kiểm tra KOC", icon: Users },
+  { key: "xmas", label: "Xmas Mission", icon: Sparkles },
   { key: "staff", label: "Nhân sự & phân quyền", icon: UserCog },
   { key: "settings", label: "Cài đặt", icon: SettingsIcon },
 ];
@@ -104,7 +106,7 @@ function AdminDashboard({ session, onLogout }) {
   const isOwner = session.type === "owner";
   const visibleTabs = ALL_TABS.filter((t) => {
     if (isOwner) return true;
-    if (t.key === "staff" || t.key === "settings") return false;
+    if (t.key === "staff" || t.key === "settings" || t.key === "xmas") return false;
     if (t.key === "brands") return !!session.canManageBrands;
     if (t.key === "aggregate" || t.key === "koc-check") return !!session.canViewAggregate;
     return true;
@@ -136,6 +138,7 @@ function AdminDashboard({ session, onLogout }) {
       {tab === "results" && <ResultsAdmin isOwner={isOwner} session={session} />}
       {tab === "aggregate" && <AggregateAdmin />}
       {tab === "koc-check" && <KocCheckAdmin />}
+      {tab === "xmas" && isOwner && <XmasAdmin />}
       {tab === "staff" && isOwner && <StaffAdmin />}
       {tab === "settings" && isOwner && <SettingsAdmin />}
     </div>
