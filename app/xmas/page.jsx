@@ -7,8 +7,12 @@ import Header from "../components/Header";
 // Người chơi nhập mã XMAS → mỗi phiếu mở 1 gợi ý → đoán từ khoá 6 ký tự.
 // Người đầu tiên đoán đúng thắng, game khoá ngay cho tất cả mọi người.
 
-const RED = "#B3122E";
-const GREEN = "#0F766E";
+const RED = "#8E1B2C";      // đỏ đô như xe tuần lộc trong key visual
+const GOLD = "#C9A45C";     // vàng ánh kim của chữ MISSION
+const NAVY = "#0E1A3A";     // trời đêm
+const CREAM = "#FFFBF4";
+const GREEN = "#2F6B4F";
+const SERIF = "var(--font-serif), Georgia, serif";
 const LEN = 6;
 const STORE_KEY = "xmas_login";
 
@@ -27,7 +31,7 @@ const ERRORS = {
 };
 
 const norm = (s) =>
-  String(s || "").toUpperCase().replace(/Đ/g, "D").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Z0-9]/g, "");
+  String(s || "").toUpperCase().replace(/Đ/g, "D").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9]/g, "");
 
 function readStore() { try { return JSON.parse(window.localStorage.getItem(STORE_KEY) || "null"); } catch { return null; } }
 function writeStore(v) { try { v ? window.localStorage.setItem(STORE_KEY, JSON.stringify(v)) : window.localStorage.removeItem(STORE_KEY); } catch { /* */ } }
@@ -128,71 +132,91 @@ export default function XmasGuessPage() {
   const tiles = norm(word).slice(0, LEN).padEnd(LEN, " ").split("");
 
   return (
-    <div>
+    <div style={{ background: `linear-gradient(180deg, ${NAVY} 0%, #1B2B57 45%, #2A3B6B 100%)` }} className="min-h-screen">
       <Header companyName={settings.companyName} logoDataUrl={settings.logoDataUrl} />
-      <style>{`@keyframes xshake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}`}</style>
+      <style>{`
+        @keyframes xshake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+        @keyframes xsnow{0%{transform:translateY(-10vh)}100%{transform:translateY(110vh)}}
+        .xsnow{position:fixed;top:0;color:#fff;opacity:.55;pointer-events:none;animation:xsnow linear infinite;z-index:0}
+      `}</style>
+      {Array.from({ length: 18 }).map((_, i) => (
+        <span key={i} className="xsnow" style={{ left: `${(i * 53) % 100}%`, fontSize: 8 + (i % 4) * 3, animationDuration: `${9 + (i % 7) * 2}s`, animationDelay: `${-(i * 1.7)}s` }}>•</span>
+      ))}
 
-      <div className="max-w-lg mx-auto px-4 sm:px-6 pt-8 pb-16">
-        <div className="text-xs tracking-widest uppercase mb-1" style={{ color: RED }}>{status?.campaign || "VIETREE CHRISTMAS MISSION"}</div>
-        <h1 style={{ fontFamily: "var(--font-serif), Georgia, serif" }} className="text-2xl font-medium mb-2 flex items-center gap-2">
-          <Gift size={22} style={{ color: RED }} /> Quà đặc biệt – Đoán chữ
-        </h1>
-        <p className="text-sm text-slate-500 mb-5">
-          Nhập mã tham gia (XMAS…) và 4 số cuối số điện thoại đã đăng ký để vào game. Mỗi phiếu nhiệm vụ mở 1 gợi ý. Đoán từ khoá gồm {LEN} ký tự,
-          không giới hạn số lần. <b>Người đầu tiên đoán đúng sẽ nhận quà đặc biệt</b>{status?.prize ? `: ${status.prize}` : ""}.
-        </p>
+      <div className="relative z-10 max-w-lg mx-auto px-4 sm:px-6 pt-6 pb-16">
+        {/* Key visual */}
+        <div className="rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10 mb-6">
+          <img src="/xmas/key-visual.jpg" alt="VIETREE Christmas Mission – Hoàn thành nhiệm vụ, rinh quà xinh" className="w-full h-auto block" />
+        </div>
+
+        <div className="text-center mb-6">
+          <div className="text-[11px] tracking-[0.35em] uppercase mb-2" style={{ color: GOLD }}>Quà đặc biệt</div>
+          <h1 style={{ fontFamily: SERIF }} className="text-3xl text-white mb-2">Đoán chữ bí mật</h1>
+          <div className="flex items-center justify-center gap-2 mb-3" style={{ color: GOLD }}>
+            <span className="h-px w-10" style={{ background: GOLD }} />✦<span className="h-px w-10" style={{ background: GOLD }} />
+          </div>
+          <p className="text-sm text-white/75 leading-relaxed">
+            Nhập mã tham gia và 4 số cuối SĐT đã đăng ký. Mỗi phiếu nhiệm vụ mở 1 gợi ý.
+            Từ khoá gồm {LEN} ký tự, đoán không giới hạn số lần — <b className="text-white">người đầu tiên đoán đúng</b> nhận quà đặc biệt
+            {status?.prize ? <> <span style={{ color: GOLD }}>{status.prize}</span></> : null}.
+          </p>
+        </div>
 
         {winner && (
-          <div className="rounded-xl p-5 mb-5 text-white" style={{ background: `linear-gradient(135deg, ${RED}, #7A0C1F)` }}>
-            <div className="flex items-center gap-2 font-semibold mb-1"><Trophy size={18} /> Đã có người đoán đúng!</div>
+          <div className="rounded-2xl p-5 mb-5 text-white shadow-xl" style={{ background: `linear-gradient(135deg, ${RED}, #5A0F1C)`, border: `1px solid ${GOLD}` }}>
+            <div className="flex items-center gap-2 font-semibold mb-1" style={{ fontFamily: SERIF }}><Trophy size={18} style={{ color: GOLD }} /> Đã có người đoán đúng!</div>
             <div className="text-sm opacity-95">
               Người thắng: <b className="font-mono">{winner.code}</b>{winner.name ? ` – ${winner.name}` : ""} · lúc {winner.time}
             </div>
             <div className="mt-3 flex gap-1.5">
               {String(winner.word || "").split("").map((ch, i) => (
-                <span key={i} className="w-9 h-11 rounded-md bg-white/95 flex items-center justify-center font-bold text-lg" style={{ color: RED }}>{ch}</span>
+                <span key={i} className="w-10 h-12 rounded-md flex items-center justify-center font-bold text-xl" style={{ background: CREAM, color: RED, border: `2px solid ${GOLD}` }}>{ch}</span>
               ))}
             </div>
-            <div className="text-xs mt-3 opacity-90">Game đã khoá. Cảm ơn bạn đã tham gia VIETREE CHRISTMAS MISSION!</div>
+            <div className="text-xs mt-3 opacity-90">Game đã khoá. Cảm ơn bạn đã tham gia VIETREE Christmas Mission!</div>
           </div>
         )}
 
         {status && !status.open && !winner && (
-          <div className="text-sm bg-[#FEF3C7] text-[#92400E] px-4 py-3 rounded-lg mb-5">Game đoán chữ chưa mở, bạn quay lại sau nhé.</div>
+          <div className="text-sm px-4 py-3 rounded-xl mb-5 text-center" style={{ background: "rgba(201,164,92,.15)", color: "#F3E3BF", border: `1px solid ${GOLD}55` }}>
+            🎄 Game đoán chữ sắp mở, bạn quay lại sau nhé!
+          </div>
         )}
 
         {!player && (
-          <div className="flex flex-wrap gap-2 mb-4">
-            <input value={codeInput} onChange={(e) => setCodeInput(e.target.value)} placeholder="Mã tham gia, VD: XMAS012"
-              onKeyDown={(e) => e.key === "Enter" && login()}
-              className="flex-1 min-w-[150px] border border-[#E7E3DA] rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#5B4CFF] bg-white font-mono tracking-wide uppercase" />
-            <input value={pinInput} onChange={(e) => setPinInput(e.target.value.replace(/\D/g, "").slice(0, 4))} placeholder="4 số cuối SĐT" inputMode="numeric"
-              onKeyDown={(e) => e.key === "Enter" && login()}
-              className="w-32 border border-[#E7E3DA] rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#5B4CFF] bg-white font-mono tracking-widest" />
-            <button disabled={loading || !canLogin} onClick={login}
-              style={{ background: RED }} className="text-white px-5 py-2.5 rounded-lg flex items-center gap-1.5 disabled:opacity-50">
-              <KeyRound size={15} /> Vào game
-            </button>
+          <div className="rounded-2xl p-4 mb-4 shadow-xl" style={{ background: CREAM, border: `1px solid ${GOLD}66` }}>
+            <div className="flex flex-wrap gap-2">
+              <input value={codeInput} onChange={(e) => setCodeInput(e.target.value)} placeholder="Mã tham gia (XMAS…)"
+                onKeyDown={(e) => e.key === "Enter" && login()}
+                className="flex-1 min-w-[150px] border border-[#E7DCC4] rounded-lg px-3 py-2.5 text-sm focus:outline-none bg-white font-mono tracking-wide uppercase" style={{ outlineColor: GOLD }} />
+              <input value={pinInput} onChange={(e) => setPinInput(e.target.value.replace(/\D/g, "").slice(0, 4))} placeholder="4 số cuối SĐT" inputMode="numeric"
+                onKeyDown={(e) => e.key === "Enter" && login()}
+                className="w-36 border border-[#E7DCC4] rounded-lg px-3 py-2.5 text-sm focus:outline-none bg-white font-mono" />
+              <button disabled={loading || !canLogin} onClick={login}
+                style={{ background: RED }} className="w-full sm:w-auto text-white px-5 py-2.5 rounded-lg flex items-center justify-center gap-1.5 disabled:opacity-50">
+                <KeyRound size={15} /> Vào game
+              </button>
+            </div>
           </div>
         )}
 
         {player && (
-          <div className="bg-white border border-[#E7E3DA] rounded-xl p-5 mb-5">
+          <div className="rounded-2xl p-5 mb-5 shadow-xl" style={{ background: CREAM, border: `1px solid ${GOLD}66` }}>
             <div className="flex items-center justify-between mb-3">
               <div>
-                <div className="font-mono font-semibold tracking-wide">{player.code}</div>
+                <div className="font-mono font-semibold tracking-wide" style={{ color: RED }}>{player.code}</div>
                 <div className="text-sm text-slate-500">{player.name}</div>
               </div>
               <button onClick={logout} className="text-xs text-slate-400 flex items-center gap-1 hover:text-slate-600"><LogOut size={13} /> Đổi mã</button>
             </div>
             <div className="flex gap-3 text-sm mb-4">
-              <div className="flex-1 rounded-lg bg-[#FAF9F6] border border-[#EFEBE2] px-3 py-2">
-                <div className="text-[11px] uppercase tracking-widest text-slate-400">Phiếu nhiệm vụ</div>
+              <div className="flex-1 rounded-lg px-3 py-2" style={{ background: "#F7EFE0", border: "1px solid #EADDC2" }}>
+                <div className="text-[11px] uppercase tracking-widest text-slate-500">Phiếu nhiệm vụ</div>
                 <div className="font-semibold flex items-center gap-1"><Ticket size={14} style={{ color: RED }} /> {player.phieu}/5</div>
               </div>
-              <div className="flex-1 rounded-lg bg-[#FAF9F6] border border-[#EFEBE2] px-3 py-2">
-                <div className="text-[11px] uppercase tracking-widest text-slate-400">Gợi ý đã mở</div>
-                <div className="font-semibold flex items-center gap-1"><Sparkles size={14} style={{ color: GREEN }} /> {player.unlocked}/5</div>
+              <div className="flex-1 rounded-lg px-3 py-2" style={{ background: "#F7EFE0", border: "1px solid #EADDC2" }}>
+                <div className="text-[11px] uppercase tracking-widest text-slate-500">Gợi ý đã mở</div>
+                <div className="font-semibold flex items-center gap-1"><Sparkles size={14} style={{ color: GOLD }} /> {player.unlocked}/5</div>
               </div>
             </div>
             {!player.approved && (
@@ -200,8 +224,9 @@ export default function XmasGuessPage() {
             )}
             <div className="space-y-2">
               {(player.hints || []).map((h, i) => (
-                <div key={i} className={`flex items-start gap-2 text-sm rounded-lg px-3 py-2.5 border ${h ? "bg-[#F0FDF4] border-[#BBF7D0]" : "bg-[#FAF9F6] border-dashed border-[#E7E3DA] text-slate-400"}`}>
-                  {h ? <Sparkles size={15} className="mt-0.5 shrink-0" style={{ color: GREEN }} /> : <Lock size={14} className="mt-0.5 shrink-0" />}
+                <div key={i} className="flex items-start gap-2 text-sm rounded-lg px-3 py-2.5"
+                  style={h ? { background: "#FFFFFF", border: `1px solid ${GOLD}`, color: "#1C1B1F" } : { background: "transparent", border: "1px dashed #D9CCB0", color: "#9A917F" }}>
+                  {h ? <Gift size={15} className="mt-0.5 shrink-0" style={{ color: RED }} /> : <Lock size={14} className="mt-0.5 shrink-0" />}
                   <div><span className="font-medium">Gợi ý {i + 1}:</span> {h || `cần ${i + 1} phiếu để mở`}</div>
                 </div>
               ))}
@@ -211,13 +236,13 @@ export default function XmasGuessPage() {
         )}
 
         {player && player.approved && open && (
-          <div className="bg-white border border-[#E7E3DA] rounded-xl p-5 mb-4">
-            <div className="text-sm font-medium mb-3">Nhập từ khoá {LEN} ký tự</div>
+          <div className="rounded-2xl p-5 mb-4 shadow-xl" style={{ background: CREAM, border: `1px solid ${GOLD}66` }}>
+            <div className="text-sm font-medium mb-3 text-center" style={{ fontFamily: SERIF, color: RED }}>Nhập từ khoá {LEN} ký tự</div>
             <div className="flex gap-1.5 justify-center mb-3 cursor-text" onClick={() => inputRef.current?.focus()}
               style={shake ? { animation: "xshake .45s" } : undefined}>
               {tiles.map((ch, i) => (
                 <span key={i} className="w-11 sm:w-12 rounded-lg border-2 flex items-center justify-center font-bold text-xl"
-                  style={{ height: 52, borderColor: ch.trim() ? RED : "#E7E3DA", color: RED, background: ch.trim() ? "#FFF5F6" : "#FFFFFF" }}>
+                  style={{ height: 52, borderColor: ch.trim() ? GOLD : "#E7DCC4", color: RED, background: "#FFFFFF" }}>
                   {ch.trim()}
                 </span>
               ))}
@@ -226,7 +251,7 @@ export default function XmasGuessPage() {
               onChange={(e) => setWord(norm(e.target.value).slice(0, LEN))}
               onKeyDown={(e) => e.key === "Enter" && !loading && submitGuess()}
               placeholder="Gõ đáp án tại đây"
-              className="w-full border border-[#E7E3DA] rounded-lg px-3 py-2.5 text-center text-sm focus:outline-none focus:border-[#5B4CFF] bg-white font-mono tracking-[0.4em] uppercase mb-3" />
+              className="w-full border border-[#E7DCC4] rounded-lg px-3 py-2.5 text-center text-sm focus:outline-none bg-white font-mono tracking-[0.4em] uppercase mb-3" />
             <button disabled={loading || norm(word).length !== LEN} onClick={submitGuess}
               style={{ background: RED }} className="w-full text-white py-2.5 rounded-lg font-medium disabled:opacity-50">
               {loading ? "Đang kiểm tra..." : "Gửi đáp án"}
@@ -235,7 +260,7 @@ export default function XmasGuessPage() {
               <div className="mt-4">
                 <div className="text-[11px] uppercase tracking-widest text-slate-400 mb-1.5">Bạn đã thử</div>
                 <div className="flex flex-wrap gap-1.5">
-                  {history.map((h, i) => <span key={i} className="font-mono text-xs px-2 py-1 rounded bg-[#F1F5F9] text-slate-500 line-through">{h}</span>)}
+                  {history.map((h, i) => <span key={i} className="font-mono text-xs px-2 py-1 rounded bg-[#F1ECE2] text-slate-500 line-through">{h}</span>)}
                 </div>
               </div>
             )}
@@ -243,13 +268,17 @@ export default function XmasGuessPage() {
         )}
 
         {msg && (
-          <div className={`text-sm px-4 py-3 rounded-lg ${msg.type === "win" ? "bg-[#CCFBF1] text-[#0F766E] font-medium" : msg.type === "info" ? "bg-[#EEF2FF] text-[#4338CA]" : "bg-[#FEF2F2] text-red-500"}`}>
+          <div className={`text-sm px-4 py-3 rounded-xl shadow ${msg.type === "win" ? "font-medium" : ""}`}
+            style={msg.type === "win" ? { background: "#F3E3BF", color: RED, border: `1px solid ${GOLD}` }
+              : msg.type === "info" ? { background: "#E8ECF8", color: "#2A3B6B" }
+              : { background: "#FDECEC", color: "#B42318" }}>
             {msg.text}
           </div>
         )}
 
-        <div className="text-xs text-slate-400 mt-8 leading-relaxed">
+        <div className="text-xs text-white/50 mt-8 leading-relaxed text-center">
           Từ khoá không phân biệt hoa thường và không cần dấu. Kết quả cuối cùng do BTC quyết định.
+          <div className="mt-1 tracking-[0.3em] uppercase" style={{ color: GOLD }}>Mini game Giáng sinh 2026</div>
         </div>
       </div>
     </div>
