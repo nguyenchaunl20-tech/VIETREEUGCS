@@ -111,7 +111,7 @@ function RULES(cal) {
         "Quà từng giải xem ở phần Nhiệm vụ & quà tặng phía trên.",
       ] },
       { t: "Công bố & nhận quà", items: [
-        `Công bố kết quả lúc ${drawTxt} trong nhóm Zalo người chơi.`,
+        `Công bố kết quả lúc ${drawTxt} trong nhóm Zalo người chơi và trên kênh TikTok VIETREE.`,
         "BTC liên hệ người trúng giải qua Zalo / email đã đăng ký để xác nhận thông tin nhận quà.",
         "Kết quả cuối cùng do BTC quyết định.",
       ] },
@@ -247,7 +247,7 @@ export default function XmasCalendarPage() {
     game: "🔤 Mở game đoán chữ bí mật – quà đặc biệt.",
     deadline: "⛔ Hạn chót nộp nhiệm vụ: 23:59. Game đoán chữ cũng đóng hôm nay.",
     check: "🔍 BTC kiểm tra follow lần cuối – bỏ follow sẽ không được xét quà.",
-    draw: `🎁 Công bố kết quả${cal.drawTime ? ` lúc ${cal.drawTime}` : ""}.`,
+    draw: `🎁 Công bố kết quả${cal.drawTime ? ` lúc ${cal.drawTime}` : ""} trong nhóm Zalo và trên TikTok VIETREE.`,
   };
 
   return (
@@ -463,7 +463,7 @@ export default function XmasCalendarPage() {
           {[
             [dm(parseD(cal.end)), "23:59 – hạn nộp nhiệm vụ", "⛔"],
             [dm(parseD(cal.finalCheck)), "BTC kiểm tra follow lần cuối", "🔍"],
-            [dm(parseD(cal.draw)), `${cal.drawTime || ""} – công bố kết quả`, "🎁"],
+            [dm(parseD(cal.draw)), `${cal.drawTime || ""} – công bố kết quả (nhóm Zalo + TikTok VIETREE)`, "🎁"],
           ].map(([d, t, e], i) => (
             <div key={i} className="rounded-2xl p-4 text-center" style={{ background: "rgba(255,251,244,.08)", border: `1px solid ${GOLD}55` }}>
               <div className="text-2xl">{e}</div>
