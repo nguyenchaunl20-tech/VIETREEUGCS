@@ -22,6 +22,16 @@ export async function GET(req) {
     // Cache 20 giây cho cùng mã + PIN: tải lại trang liên tục không gọi lại Google Sheet
     return NextResponse.json(await callXmasSheet({ action: "player", code, pin: cleanPin(searchParams.get("pin")) }, 20));
   }
+  if (action === "calendar") {
+    // Lịch nhiệm vụ công khai: ngày, mô tả chung, quà – mọi người dùng chung, làm mới mỗi 60 giây
+    return NextResponse.json(await callXmasSheet({ action: "calendar" }, 60));
+  }
+  if (action === "calendar_me") {
+    // Hướng dẫn chi tiết + link: chỉ trả về khi đúng mã + 4 số cuối SĐT và mã đã được duyệt
+    const code = cleanCode(searchParams.get("code"));
+    if (!code) return NextResponse.json({ ok: true, found: false });
+    return NextResponse.json(await callXmasSheet({ action: "calendar_me", code, pin: cleanPin(searchParams.get("pin")) }, 30));
+  }
   return NextResponse.json({ ok: false, error: "unknown_action" }, { status: 400 });
 }
 
