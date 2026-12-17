@@ -55,13 +55,85 @@ function readStore() { try { return JSON.parse(window.localStorage.getItem(STORE
 function writeStore(v) { try { v ? window.localStorage.setItem(STORE_KEY, JSON.stringify(v)) : window.localStorage.removeItem(STORE_KEY); } catch { /* */ } }
 
 // Ảnh quà: đặt file vào public/xmas/prizes/nv1-1.jpg … nv5-3.jpg, special.jpg
-function PrizeImg({ src, alt, className }) {
+function PrizeImg({ src, alt, className, fallbackClass }) {
   const [ok, setOk] = useState(true);
   const ref = useRef(null);
   // Ảnh lỗi trước khi trang kịp chạy JS thì onError không bắn → kiểm tra lại khi vừa hiện
   useEffect(() => { const el = ref.current; if (el && el.complete && el.naturalWidth === 0) setOk(false); }, [src]);
-  if (!ok) return <div className={`${className} flex items-center justify-center`} style={{ background: "#F7EFE0" }}><Gift size={28} style={{ color: GOLD }} /></div>;
+  if (!ok) return <div className={`${fallbackClass || className} flex flex-col items-center justify-center gap-1 text-[11px]`} style={{ background: "#F7EFE0", color: "#9A8C6E" }}><Gift size={28} style={{ color: GOLD }} />Ảnh quà sắp cập nhật</div>;
   return <img ref={ref} src={src} alt={alt} className={`${className} object-cover`} onError={() => setOk(false)} />;
+}
+
+// Nội dung thể lệ (ngày lấy theo Google Sheet)
+function RULES(cal) {
+  const D = (k) => dm(parseD(cal[k]));
+  const drawTxt = `${cal.drawTime ? cal.drawTime + " " : ""}ngày ${D("draw")}`;
+  return [
+    [
+      { t: "Ai được tham gia", items: [
+        `Bạn có tài khoản Threads và Instagram cá nhân, đăng ký qua form trong thời gian ${D("start")} – hết ${D("regDeadline")}.`,
+        "Đăng ký được BTC duyệt sẽ nhận MÃ THAM GIA (XMAS…) qua email / Zalo. Mã dùng để nộp nhiệm vụ, mở lịch và chơi game đoán chữ.",
+        "Mỗi người chỉ 1 mã. Đăng ký trùng Gmail hoặc trùng tài khoản Threads sẽ không được tính.",
+      ] },
+      { t: "Cách làm nhiệm vụ", items: [
+        "Có 5 nhiệm vụ, mỗi nhiệm vụ mở đúng ngày trên lịch. Hướng dẫn chi tiết xem trên lịch (sau khi nhập mã) và trong nhóm Zalo người chơi.",
+        `Làm xong nhiệm vụ nào thì nộp nhiệm vụ đó qua form, ghi đúng mã XMAS và họ tên đã đăng ký. Hạn nộp: 23:59 ngày ${D("end")}.`,
+        "Nộp trước ngày mở nhiệm vụ, sai mã hoặc sau hạn chót sẽ KHÔNG HỢP LỆ.",
+        "Mỗi nhiệm vụ nộp 1 lần. Riêng NV1 (Follow) được nộp lại nhiều lần, BTC xét lần nộp mới nhất.",
+      ] },
+      { t: "Lưu ý", items: [
+        `Giữ follow đủ 8 tài khoản GOODAL, CLIO, NUMBUZIN, VIETREE (Threads + Instagram) đến hết ngày ${D("finalCheck")}.`,
+        "Để tài khoản và bài viết / bình luận ở chế độ công khai, không xoá cho đến khi công bố kết quả.",
+        "Dùng tài khoản ảo, mua tương tác hoặc gian lận dưới mọi hình thức sẽ bị huỷ kết quả.",
+      ] },
+    ],
+    [
+      { t: "Phiếu hợp lệ", items: [
+        "Mỗi nhiệm vụ được BTC duyệt ĐẠT = 1 phiếu, tự cộng vào mã XMAS của bạn. Tối đa 5 phiếu.",
+        `NV1 (Follow) được tính phiếu sau khi BTC kiểm tra follow lần cuối ngày ${D("finalCheck")}.`,
+      ] },
+      { t: "Điều kiện xét giải từng nhiệm vụ", items: [
+        "Mỗi nhiệm vụ có Giải 1 – 2 – 3. Để được xét giải của nhiệm vụ nào, bạn cần nhiệm vụ đó ĐẠT và đủ số phiếu:",
+        "NV1 – Follow: từ 1 phiếu · NV2: từ 2 phiếu · NV3: từ 3 phiếu · NV4: từ 4 phiếu · NV5: đủ 5 phiếu.",
+      ] },
+      { t: "Cách chọn người thắng", items: [
+        "NV2 – NV5: xếp hạng theo tổng tương tác = LIKE + COMMENT của bài / bình luận bạn nộp (không tính lượt chia sẻ). Cao nhất nhận Giải 1, tiếp theo Giải 2, Giải 3.",
+        "NV1: BTC chọn 3 ảnh chụp SỐ NGƯỜI THEO DÕI Threads VIETREE đẹp nhất.",
+        "Quà đặc biệt: người ĐẦU TIÊN đoán đúng từ khoá bí mật 6 ký tự trong game đoán chữ.",
+        "Một bạn có thể nhận nhiều giải.",
+        `BTC kiểm tra follow lần cuối ngày ${D("finalCheck")}, bỏ follow sẽ không được xét quà.`,
+        "Kết quả cuối cùng do BTC quyết định.",
+      ] },
+    ],
+    [
+      { t: "Cơ cấu giải thưởng", items: [
+        "5 nhiệm vụ × 3 giải = 15 giải + 1 giải đặc biệt = 16 phần quà.",
+        "Quà từng giải xem ở phần Nhiệm vụ & quà tặng phía trên.",
+      ] },
+      { t: "Công bố & nhận quà", items: [
+        `Công bố kết quả lúc ${drawTxt} trong nhóm Zalo người chơi.`,
+        "BTC liên hệ người trúng giải qua Zalo / email đã đăng ký để xác nhận thông tin nhận quà.",
+        "Kết quả cuối cùng do BTC quyết định.",
+      ] },
+    ],
+  ];
+}
+
+// 1 ảnh / nhiệm vụ (gồm cả 3 giải): public/xmas/prizes/nv1.jpg … nv5.jpg
+function PrizeBlock({ m, compact }) {
+  const names = (m.prizes || []).map((x, i) => [i + 1, x]).filter(([, x]) => x);
+  return (
+    <div className={`rounded-xl overflow-hidden bg-white ${compact ? "" : "max-w-md"}`} style={{ border: "1px solid #EADDC2" }}>
+      <PrizeImg src={`/xmas/prizes/nv${m.no}.jpg`} alt={`Quà nhiệm vụ ${m.no} – Giải 1, 2, 3`} className="w-full h-auto block" fallbackClass="w-full aspect-[16/9]" />
+      {names.length > 0 && (
+        <div className="px-3 py-2 grid gap-0.5">
+          {names.map(([r, x]) => (
+            <div key={r} className="text-xs text-slate-700"><b style={{ color: GOLD }}>Giải {r}:</b> {x}</div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }
 
 function SectionTitle({ kicker, children }) {
@@ -86,6 +158,7 @@ export default function XmasCalendarPage() {
   const [msg, setMsg] = useState(null);
   const [openNo, setOpenNo] = useState(null);
   const [dayInfo, setDayInfo] = useState(null);
+  const [ruleTab, setRuleTab] = useState(0);
 
   const loadMe = useCallback(async (code, pin) => {
     setLoading(true);
@@ -196,7 +269,10 @@ export default function XmasCalendarPage() {
             <p className="font-semibold text-slate-800 mb-2">Chào mừng bạn đến với mùa Giáng sinh cùng GOODAL · CLIO · NUMBUZIN · VIETREE!</p>
             <p className="text-sm text-slate-600 mb-2">5 nhiệm vụ trải dài từ {dm(parseD(cal.start))} đến {dm(parseD(cal.end))}. Mỗi nhiệm vụ mở một ô lịch, hoàn thành để tích phiếu và săn quà.</p>
             <p className="text-sm text-slate-600 mb-5"><b style={{ color: RED }}>5 nhiệm vụ × 3 giải = 15 giải</b> + <b style={{ color: RED }}>1 giải đặc biệt</b> đang chờ chủ nhân!</p>
-            <button onClick={() => scrollTo("lich")} className="text-white px-7 py-3 rounded-full font-semibold tracking-wide shadow-lg" style={{ background: RED }}>MỞ LỊCH NGAY!</button>
+            <div className="flex flex-wrap gap-2">
+              <button onClick={() => scrollTo("lich")} className="text-white px-7 py-3 rounded-full font-semibold tracking-wide shadow-lg" style={{ background: RED }}>MỞ LỊCH NGAY!</button>
+              <button onClick={() => scrollTo("the-le")} className="px-6 py-3 rounded-full font-semibold tracking-wide" style={{ border: `2px solid ${RED}`, color: RED }}>XEM THỂ LỆ</button>
+            </div>
           </div>
           <div className="rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10 order-1 md:order-2">
             <img src="/xmas/key-visual.jpg" alt="VIETREE Christmas Mission" className="w-full h-auto block" />
@@ -321,17 +397,7 @@ export default function XmasCalendarPage() {
                     </div>
                     <div className="text-xs text-slate-500 mb-1">Mở {m.time ? `${m.time.toLowerCase()} ` : ""}{dm(o)} · hạn nộp 23:59 {dm(parseD(cal.end))}</div>
                     <div className="text-sm text-slate-700 mb-3">{m.desc}</div>
-                    <div className="grid grid-cols-3 gap-2 mb-3 max-w-sm">
-                      {[0, 1, 2].map((r) => (
-                        <div key={r} className="rounded-xl overflow-hidden bg-white" style={{ border: "1px solid #EADDC2" }}>
-                          <PrizeImg src={`/xmas/prizes/nv${m.no}-${r + 1}.jpg`} alt={`Quà NV${m.no} giải ${r + 1}`} className="w-full aspect-square" />
-                          <div className="px-1.5 py-1 text-center">
-                            <div className="text-[10px] font-bold tracking-wider" style={{ color: GOLD }}>GIẢI {r + 1}</div>
-                            {m.prizes?.[r] && <div className="text-[11px] text-slate-600 leading-tight line-clamp-2">{m.prizes[r]}</div>}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                    <div className="mb-3"><PrizeBlock m={m} /></div>
                     <div className="text-xs text-slate-500 mb-3"><Trophy size={12} className="inline mr-1" style={{ color: GOLD }} />Điều kiện: có từ <b>{m.phieu} phiếu</b> + NV{m.no} ĐẠT · {m.how}</div>
                     <button onClick={() => setOpenNo(m.no)} className="text-sm px-4 py-2 rounded-full text-white" style={{ background: st === "soon" ? "#9A8C6E" : RED }}>
                       {st === "soon" ? <><Lock size={13} className="inline mr-1" />Xem trước</> : "Xem cách chơi"}
@@ -358,6 +424,33 @@ export default function XmasCalendarPage() {
               </ul>
               <a href="/xmas" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full font-semibold" style={{ background: GOLD, color: NAVY }}><Sparkles size={15} /> Vào game đoán chữ</a>
             </div>
+          </div>
+        </div>
+
+        {/* THỂ LỆ */}
+        <div id="the-le" className="scroll-mt-20" />
+        <SectionTitle kicker="Đọc kỹ trước khi chơi">Thể lệ chương trình</SectionTitle>
+        <div className="rounded-3xl shadow-2xl mb-14 overflow-hidden" style={{ background: CREAM, border: `1px solid ${GOLD}66` }}>
+          <div className="grid grid-cols-3 text-center text-[13px] sm:text-sm font-semibold" style={{ borderBottom: `1px solid ${GOLD}55` }}>
+            {["Quy tắc tham gia", "Quy chế trúng giải", "Giải thưởng"].map((t, i) => (
+              <button key={t} onClick={() => setRuleTab(i)} className="px-2 py-3 transition"
+                style={ruleTab === i ? { background: RED, color: "#fff" } : { color: RED }}>{t}</button>
+            ))}
+          </div>
+          <div className="p-5 sm:p-7">
+            {RULES(cal)[ruleTab].map((sec, i) => (
+              <div key={i} className="mb-5 last:mb-0">
+                <div style={{ fontFamily: SERIF, color: RED }} className="text-lg mb-2">{sec.t}</div>
+                <ul className="space-y-1.5">
+                  {sec.items.map((x, j) => (
+                    <li key={j} className="flex gap-2 text-sm text-slate-700 leading-relaxed">
+                      <span className="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full" style={{ background: GOLD }} />
+                      <span>{x}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -443,17 +536,7 @@ export default function XmasCalendarPage() {
               )}
 
               <div className="text-xs font-bold tracking-widest mb-2" style={{ color: GOLD }}>QUÀ NHIỆM VỤ {cur.no}</div>
-              <div className="grid grid-cols-3 gap-2 mb-2">
-                {[0, 1, 2].map((r) => (
-                  <div key={r} className="rounded-xl overflow-hidden bg-white" style={{ border: "1px solid #EADDC2" }}>
-                    <PrizeImg src={`/xmas/prizes/nv${cur.no}-${r + 1}.jpg`} alt={`Giải ${r + 1}`} className="w-full aspect-square" />
-                    <div className="px-1 py-1 text-center">
-                      <div className="text-[10px] font-bold" style={{ color: GOLD }}>GIẢI {r + 1}</div>
-                      {cur.prizes?.[r] && <div className="text-[11px] text-slate-600 leading-tight">{cur.prizes[r]}</div>}
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <div className="mb-2"><PrizeBlock m={cur} compact /></div>
               <div className="text-xs text-slate-500">Điều kiện: có từ <b>{cur.phieu} phiếu</b> + NV{cur.no} ĐẠT · {cur.how}</div>
             </div>
           </div>
