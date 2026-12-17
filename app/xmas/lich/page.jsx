@@ -266,6 +266,13 @@ export default function XmasCalendarPage() {
       ))}
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-16">
+        {/* VIDEO TEAM VIETREE */}
+        <SectionTitle kicker="Xem cho vui">Team Vietree giới thiệu 🎬</SectionTitle>
+        <div className="flex justify-center mb-14">
+          <video src="/xmas/video/team-vietree.mp4" poster="/xmas/video/team-vietree.jpg" controls playsInline preload="metadata"
+            className="rounded-3xl shadow-2xl ring-1 ring-white/10 w-full max-w-[340px] aspect-[9/16] bg-black object-cover" />
+        </div>
+
         {/* HERO */}
         <div className="grid md:grid-cols-2 gap-5 items-center mb-12">
           <div className="rounded-3xl p-6 sm:p-8 shadow-2xl order-2 md:order-1" style={{ background: CREAM, border: `1px solid ${GOLD}66` }}>
@@ -283,22 +290,6 @@ export default function XmasCalendarPage() {
             <video src="/xmas/video/nhiem-vu.mp4" poster="/xmas/video/nhiem-vu.jpg" autoPlay muted loop playsInline controls preload="metadata"
               className="rounded-3xl shadow-2xl ring-1 ring-white/10 w-full max-w-[340px] aspect-[9/16] bg-black object-cover" />
           </div>
-        </div>
-
-        {/* CÁCH THAM GIA */}
-        <SectionTitle kicker="Bắt đầu thôi">Cách tham gia</SectionTitle>
-        <div className="grid sm:grid-cols-3 gap-4 mb-14">
-          {[
-            ["Nhận mã XMAS", "Đăng ký và được BTC duyệt, bạn nhận mã tham gia qua email / Zalo. Nhập mã + 4 số cuối SĐT ở lịch bên dưới để mở cách chơi."],
-            ["Mở ô lịch – làm nhiệm vụ", "Mỗi nhiệm vụ mở đúng ngày trên lịch. Bấm vào ô để xem cách chơi, link tham gia và nút nộp bài."],
-            ["Tích phiếu – rinh quà", "Mỗi nhiệm vụ ĐẠT = 1 phiếu (tối đa 5). Phiếu giúp bạn đủ điều kiện xét giải và mở gợi ý game đoán chữ."],
-          ].map(([t, d], i) => (
-            <div key={i} className="rounded-2xl p-5 text-center shadow-xl" style={{ background: CREAM, border: `1px solid ${GOLD}55` }}>
-              <div className="w-11 h-11 rounded-full mx-auto mb-3 flex items-center justify-center text-white font-bold text-lg" style={{ background: RED, border: `2px solid ${GOLD}` }}>{i + 1}</div>
-              <div style={{ fontFamily: SERIF, color: RED }} className="text-lg mb-1">{t}</div>
-              <div className="text-sm text-slate-600 leading-relaxed">{d}</div>
-            </div>
-          ))}
         </div>
 
         {/* LỊCH */}
@@ -416,30 +407,20 @@ export default function XmasCalendarPage() {
           })}
         </div>
 
-        {/* QUÀ ĐẶC BIỆT */}
-        <div className="rounded-3xl p-5 sm:p-7 shadow-2xl mb-14 text-white" style={{ background: `linear-gradient(135deg, ${RED}, #5A0F1C)`, border: `2px solid ${GOLD}` }}>
-          <div className="grid sm:grid-cols-[260px_1fr] gap-5 items-center">
-            <PrizeImg src="/xmas/prizes/special.jpg" alt="Quà đặc biệt" className="w-full h-auto rounded-2xl" fallbackClass="w-full aspect-square rounded-2xl" />
-            <div>
-              <div className="text-[11px] tracking-[0.35em] uppercase mb-1" style={{ color: GOLD }}>Giải đặc biệt</div>
-              <div style={{ fontFamily: SERIF }} className="text-2xl mb-1">{cal.special || "VIETREE's Christmas Treasure"}</div>
-              <div className="text-sm opacity-90 mb-2">Dành cho người đầu tiên đoán đúng chữ bí mật</div>
-              <ul className="text-sm space-y-1 opacity-95 mb-4">
-                <li>🔤 Từ khoá 6 ký tự, có 5 gợi ý</li>
-                <li>🎟 1 phiếu mở 1 gợi ý, đủ 5 phiếu xem hết 5 gợi ý</li>
-                <li>📅 Chơi từ {dm(parseD(cal.gameStart))} đến hết {dm(parseD(cal.gameEnd))}, đoán không giới hạn</li>
-                <li>🏆 Người ĐẦU TIÊN đoán đúng thắng, game khoá ngay</li>
-              </ul>
-              <a href="/xmas" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full font-semibold" style={{ background: GOLD, color: NAVY }}><Sparkles size={15} /> Vào game đoán chữ</a>
+        {/* CÁCH THAM GIA */}
+        <SectionTitle kicker="Bắt đầu thôi">Cách tham gia</SectionTitle>
+        <div className="grid sm:grid-cols-3 gap-4 mb-14">
+          {[
+            ["Nhận mã XMAS", "Đăng ký và được BTC duyệt, bạn nhận mã tham gia qua email / Zalo. Nhập mã + 4 số cuối SĐT ở lịch bên dưới để mở cách chơi."],
+            ["Mở ô lịch – làm nhiệm vụ", "Mỗi nhiệm vụ mở đúng ngày trên lịch. Bấm vào ô để xem cách chơi, link tham gia và nút nộp bài."],
+            ["Tích phiếu – rinh quà", "Mỗi nhiệm vụ ĐẠT = 1 phiếu (tối đa 5). Phiếu giúp bạn đủ điều kiện xét giải và mở gợi ý game đoán chữ."],
+          ].map(([t, d], i) => (
+            <div key={i} className="rounded-2xl p-5 text-center shadow-xl" style={{ background: CREAM, border: `1px solid ${GOLD}55` }}>
+              <div className="w-11 h-11 rounded-full mx-auto mb-3 flex items-center justify-center text-white font-bold text-lg" style={{ background: RED, border: `2px solid ${GOLD}` }}>{i + 1}</div>
+              <div style={{ fontFamily: SERIF, color: RED }} className="text-lg mb-1">{t}</div>
+              <div className="text-sm text-slate-600 leading-relaxed">{d}</div>
             </div>
-          </div>
-        </div>
-
-        {/* VIDEO TEAM VIETREE */}
-        <SectionTitle kicker="Xem cho vui">Team Vietree giới thiệu 🎬</SectionTitle>
-        <div className="flex justify-center mb-14">
-          <video src="/xmas/video/team-vietree.mp4" poster="/xmas/video/team-vietree.jpg" controls playsInline preload="none"
-            className="rounded-3xl shadow-2xl ring-1 ring-white/10 w-full max-w-[340px] aspect-[9/16] bg-black object-cover" />
+          ))}
         </div>
 
         {/* THỂ LỆ */}
@@ -471,7 +452,7 @@ export default function XmasCalendarPage() {
 
         {/* MỐC QUAN TRỌNG */}
         <SectionTitle kicker="Đừng bỏ lỡ">Mốc quan trọng</SectionTitle>
-        <div className="grid sm:grid-cols-3 gap-3 mb-8">
+        <div className="grid sm:grid-cols-3 gap-3 mb-14">
           {[
             [dm(parseD(cal.end)), "23:59 – hạn nộp nhiệm vụ", "⛔"],
             [dm(parseD(cal.finalCheck)), "BTC kiểm tra follow lần cuối", "🔍"],
@@ -484,6 +465,26 @@ export default function XmasCalendarPage() {
             </div>
           ))}
         </div>
+        {/* QUÀ ĐẶC BIỆT */}
+        <SectionTitle kicker="Giải đặc biệt">Đoán chữ bí mật</SectionTitle>
+        <div className="rounded-3xl p-5 sm:p-7 shadow-2xl mb-14 text-white" style={{ background: `linear-gradient(135deg, ${RED}, #5A0F1C)`, border: `2px solid ${GOLD}` }}>
+          <div className="grid sm:grid-cols-[260px_1fr] gap-5 items-center">
+            <PrizeImg src="/xmas/prizes/special.jpg" alt="Quà đặc biệt" className="w-full h-auto rounded-2xl" fallbackClass="w-full aspect-square rounded-2xl" />
+            <div>
+              <div className="text-[11px] tracking-[0.35em] uppercase mb-1" style={{ color: GOLD }}>Giải đặc biệt</div>
+              <div style={{ fontFamily: SERIF }} className="text-2xl mb-1">{cal.special || "VIETREE's Christmas Treasure"}</div>
+              <div className="text-sm opacity-90 mb-2">Dành cho người đầu tiên đoán đúng chữ bí mật</div>
+              <ul className="text-sm space-y-1 opacity-95 mb-4">
+                <li>🔤 Từ khoá 6 ký tự, có 5 gợi ý</li>
+                <li>🎟 1 phiếu mở 1 gợi ý, đủ 5 phiếu xem hết 5 gợi ý</li>
+                <li>📅 Chơi từ {dm(parseD(cal.gameStart))} đến hết {dm(parseD(cal.gameEnd))}, đoán không giới hạn</li>
+                <li>🏆 Người ĐẦU TIÊN đoán đúng thắng, game khoá ngay</li>
+              </ul>
+              <a href="/xmas" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full font-semibold" style={{ background: GOLD, color: NAVY }}><Sparkles size={15} /> Vào game đoán chữ</a>
+            </div>
+          </div>
+        </div>
+
         <div className="text-xs text-white/50 leading-relaxed text-center">
           Một bạn có thể nhận nhiều giải. Kết quả cuối cùng do BTC quyết định.
           <div className="mt-1 tracking-[0.3em] uppercase" style={{ color: GOLD }}>Mini game Giáng sinh 2026</div>
