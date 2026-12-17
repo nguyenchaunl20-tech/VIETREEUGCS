@@ -17,17 +17,19 @@ const SERIF = "var(--font-serif), Georgia, serif";
 const STORE_KEY = "xmas_login"; // dùng chung với trang đoán chữ
 const WD = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 const EMOJI = { 1: "👀", 2: "🛍️", 3: "💬", 4: "🔁", 5: "💄" };
+// Tên chủ đề quà của từng nhiệm vụ (theo ảnh quà)
+const THEME = { 1: "Sweet Candy Mission", 2: "Midnight Snow Mission", 3: "Golden Star Mission", 4: "Jolly Pine Mission", 5: "Santa's Secret Mission" };
 
 // Dự phòng khi chưa kết nối được Google Sheet
 const FALLBACK = {
   start: "2026-12-17", end: "2026-12-29", regDeadline: "2026-12-18", finalCheck: "2026-12-30",
-  draw: "2026-12-31", drawTime: "12:00 trưa", gameStart: "2026-12-19", gameEnd: "2026-12-29", special: "",
+  draw: "2026-12-31", drawTime: "12:00 trưa", gameStart: "2026-12-19", gameEnd: "2026-12-29", special: "VIETREE's Christmas Treasure",
   missions: [
-    { no: 1, name: "1. Santa's Follow", desc: "Follow 4 tài khoản Threads + 4 tài khoản Instagram của GOODAL, CLIO, NUMBUZIN, VIETREE.", open: "2026-12-17", time: "", phieu: 1, how: "3 ảnh follow Threads VIETREE có số follow đẹp nhất – BTC chọn", prizes: ["", "", ""] },
-    { no: 2, name: "2. Christmas Deal Hunter", desc: "Bình luận bài deal theo hướng dẫn của Vietree.", open: "2026-12-19", time: "", phieu: 2, how: "3 bình luận nhiều tương tác nhất (like + comment)", prizes: ["", "", ""] },
-    { no: 3, name: "3. Santa's Comment", desc: "Bình luận bài Threads theo hướng dẫn của Vietree.", open: "2026-12-23", time: "Tối", phieu: 3, how: "3 bình luận nhiều tương tác nhất (like + comment)", prizes: ["", "", ""] },
-    { no: 4, name: "4. Christmas Sharing", desc: "Chia sẻ bài viết theo hướng dẫn của Vietree trên Threads.", open: "2026-12-25", time: "", phieu: 4, how: "3 bài chia sẻ nhiều tương tác nhất (like + comment)", prizes: ["", "", ""] },
-    { no: 5, name: "5. Beauty Christmas Talk", desc: "Tạo chủ đề thảo luận về làm đẹp trên Threads.", open: "2026-12-28", time: "", phieu: 5, how: "3 bài tạo chủ đề nhiều tương tác nhất (like + comment)", prizes: ["", "", ""] },
+    { no: 1, name: "1. Santa's Follow", desc: "Follow 4 tài khoản Threads + 4 tài khoản Instagram của GOODAL, CLIO, NUMBUZIN, VIETREE.", open: "2026-12-17", time: "", phieu: 1, how: "3 ảnh follow Threads VIETREE có số follow đẹp nhất – BTC chọn", prizes: ["CLIO Butter Balm Crayon", "fwee 3D Voluming Gloss", "PERIPERA Ink Airy Velvet"] },
+    { no: 2, name: "2. Christmas Deal Hunter", desc: "Bình luận bài deal theo hướng dẫn của Vietree.", open: "2026-12-19", time: "", phieu: 2, how: "3 bình luận nhiều tương tác nhất (like + comment)", prizes: ["Tage Cica-Tree Cooling Jelly to Foam Cleanser", "fwee Blurry Smoothie Tinted Lip Balm & Túi đựng mỹ phẩm CLIO", "PERIPERA Mood Glowy Tint Key & Túi đựng mỹ phẩm CLIO"] },
+    { no: 3, name: "3. Santa's Comment", desc: "Bình luận bài Threads theo hướng dẫn của Vietree.", open: "2026-12-23", time: "Tối", phieu: 3, how: "3 bình luận nhiều tương tác nhất (like + comment)", prizes: ["numbuzin No.1 Cream & 2 mặt nạ GOODAL Vita-C", "PERIPERA Heart Pocket", "PERIPERA Ink Airy Velvet & Túi đựng mỹ phẩm CLIO"] },
+    { no: 4, name: "4. Christmas Sharing", desc: "Chia sẻ bài viết theo hướng dẫn của Vietree trên Threads.", open: "2026-12-25", time: "", phieu: 4, how: "3 bài chia sẻ nhiều tương tác nhất (like + comment)", prizes: ["MENOKIN 30 Seconds Quick Bubble Mask", "GOODAL Green Tangerine Vita C Dark Spot Care Serum Alpha", "GOODAL Green Tangerine Vita C Dark Spot Care Cream Alpha"] },
+    { no: 5, name: "5. Beauty Christmas Talk", desc: "Tạo chủ đề thảo luận về làm đẹp trên Threads.", open: "2026-12-28", time: "", phieu: 5, how: "3 bài tạo chủ đề nhiều tương tác nhất (like + comment)", prizes: ["CLIO Pro Eye Palette Air", "numbuzin No.3 No Filter Tone-Up Sun Serum", "fwee All-Day Cover Black Cushion"] },
   ],
 };
 
@@ -277,8 +279,9 @@ export default function XmasCalendarPage() {
               <button onClick={() => scrollTo("the-le")} className="px-6 py-3 rounded-full font-semibold tracking-wide" style={{ border: `2px solid ${RED}`, color: RED }}>XEM THỂ LỆ</button>
             </div>
           </div>
-          <div className="rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10 order-1 md:order-2">
-            <img src="/xmas/key-visual.jpg" alt="VIETREE Christmas Mission" className="w-full h-auto block" />
+          <div className="order-1 md:order-2 flex justify-center">
+            <video src="/xmas/video/nhiem-vu.mp4" poster="/xmas/video/nhiem-vu.jpg" autoPlay muted loop playsInline controls preload="metadata"
+              className="rounded-3xl shadow-2xl ring-1 ring-white/10 w-full max-w-[340px] aspect-[9/16] bg-black object-cover" />
           </div>
         </div>
 
@@ -396,6 +399,7 @@ export default function XmasCalendarPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-1">
                       <span style={{ fontFamily: SERIF, color: RED }} className="text-lg sm:text-xl">{EMOJI[m.no]} {m.name.replace(/^\d+\.\s*/, "")}</span>
+                      <span className="text-[11px] px-2 py-0.5 rounded-full font-semibold tracking-wide" style={{ background: "#F3E3BF", color: RED }}>🎁 {THEME[m.no]}</span>
                       {stateChip(st)}
                     </div>
                     <div className="text-xs text-slate-500 mb-1">Mở {m.time ? `${m.time.toLowerCase()} ` : ""}{dm(o)} · hạn nộp 23:59 {dm(parseD(cal.end))}</div>
@@ -414,11 +418,12 @@ export default function XmasCalendarPage() {
 
         {/* QUÀ ĐẶC BIỆT */}
         <div className="rounded-3xl p-5 sm:p-7 shadow-2xl mb-14 text-white" style={{ background: `linear-gradient(135deg, ${RED}, #5A0F1C)`, border: `2px solid ${GOLD}` }}>
-          <div className="grid sm:grid-cols-[180px_1fr] gap-5 items-center">
-            <PrizeImg src="/xmas/prizes/special.jpg" alt="Quà đặc biệt" className="w-full aspect-square rounded-2xl" />
+          <div className="grid sm:grid-cols-[260px_1fr] gap-5 items-center">
+            <PrizeImg src="/xmas/prizes/special.jpg" alt="Quà đặc biệt" className="w-full h-auto rounded-2xl" fallbackClass="w-full aspect-square rounded-2xl" />
             <div>
               <div className="text-[11px] tracking-[0.35em] uppercase mb-1" style={{ color: GOLD }}>Giải đặc biệt</div>
-              <div style={{ fontFamily: SERIF }} className="text-2xl mb-2">Đoán chữ bí mật{cal.special ? ` – ${cal.special}` : ""}</div>
+              <div style={{ fontFamily: SERIF }} className="text-2xl mb-1">{cal.special || "VIETREE's Christmas Treasure"}</div>
+              <div className="text-sm opacity-90 mb-2">Dành cho người đầu tiên đoán đúng chữ bí mật</div>
               <ul className="text-sm space-y-1 opacity-95 mb-4">
                 <li>🔤 Từ khoá 6 ký tự, có 5 gợi ý</li>
                 <li>🎟 1 phiếu mở 1 gợi ý, đủ 5 phiếu xem hết 5 gợi ý</li>
@@ -428,6 +433,13 @@ export default function XmasCalendarPage() {
               <a href="/xmas" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full font-semibold" style={{ background: GOLD, color: NAVY }}><Sparkles size={15} /> Vào game đoán chữ</a>
             </div>
           </div>
+        </div>
+
+        {/* VIDEO TEAM VIETREE */}
+        <SectionTitle kicker="Xem cho vui">Team Vietree cũng chơi nè! 🎬</SectionTitle>
+        <div className="flex justify-center mb-14">
+          <video src="/xmas/video/team-vietree.mp4" poster="/xmas/video/team-vietree.jpg" controls playsInline preload="none"
+            className="rounded-3xl shadow-2xl ring-1 ring-white/10 w-full max-w-[340px] aspect-[9/16] bg-black object-cover" />
         </div>
 
         {/* THỂ LỆ */}
@@ -538,7 +550,7 @@ export default function XmasCalendarPage() {
                 </div>
               )}
 
-              <div className="text-xs font-bold tracking-widest mb-2" style={{ color: GOLD }}>QUÀ NHIỆM VỤ {cur.no}</div>
+              <div className="text-xs font-bold tracking-widest mb-2" style={{ color: GOLD }}>QUÀ NHIỆM VỤ {cur.no} · {THEME[cur.no].toUpperCase()}</div>
               <div className="mb-2"><PrizeBlock m={cur} compact /></div>
               <div className="text-xs text-slate-500">Điều kiện: có từ <b>{cur.phieu} phiếu</b> + NV{cur.no} ĐẠT · {cur.how}</div>
             </div>
