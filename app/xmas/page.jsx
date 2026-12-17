@@ -283,6 +283,10 @@ export default function XmasGuessPage() {
           </div>
         )}
 
+        <a href="/xmas/lich" className="mt-6 block text-center text-sm px-4 py-3 rounded-xl" style={{ background: "rgba(201,164,92,.15)", color: "#F3E3BF", border: `1px solid ${GOLD}55` }}>
+          📅 Xem lịch 5 nhiệm vụ, cách chơi & quà từng nhiệm vụ →
+        </a>
+
         <div className="text-xs text-white/50 mt-8 leading-relaxed text-center">
           Từ khoá không phân biệt hoa thường và không cần dấu. Kết quả cuối cùng do BTC quyết định.
           <div className="mt-1 tracking-[0.3em] uppercase" style={{ color: GOLD }}>Mini game Giáng sinh 2026</div>
