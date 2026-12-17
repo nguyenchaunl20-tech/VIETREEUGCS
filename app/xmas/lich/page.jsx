@@ -436,7 +436,7 @@ export default function XmasCalendarPage() {
         </div>
 
         {/* VIDEO TEAM VIETREE */}
-        <SectionTitle kicker="Xem cho vui">Team Vietree cũng chơi nè! 🎬</SectionTitle>
+        <SectionTitle kicker="Xem cho vui">Team Vietree giới thiệu 🎬</SectionTitle>
         <div className="flex justify-center mb-14">
           <video src="/xmas/video/team-vietree.mp4" poster="/xmas/video/team-vietree.jpg" controls playsInline preload="none"
             className="rounded-3xl shadow-2xl ring-1 ring-white/10 w-full max-w-[340px] aspect-[9/16] bg-black object-cover" />
