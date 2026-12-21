@@ -22,6 +22,7 @@ const ERRORS = {
   pin_wrong: "Mã tham gia hoặc 4 số cuối SĐT chưa đúng.",
   pin_locked: "Bạn nhập sai quá nhiều lần. Vui lòng thử lại sau 15 phút.",
   not_approved: "Mã của bạn chưa được duyệt nên chưa thể đoán. Vui lòng chờ BTC duyệt.",
+  blocked: "Bạn đã nhận quà đặc biệt ở vòng trước nên vòng này nhường cơ hội cho các bạn khác nha 🎁",
   length: `Từ khoá gồm đúng ${LEN} ký tự (chữ hoặc số, không cần dấu).`,
   too_fast: "Bạn đoán nhanh quá, đợi vài giây rồi thử lại nhé.",
   closed: "Game đoán chữ hiện đang đóng.",
@@ -243,7 +244,11 @@ export default function XmasGuessPage() {
           </div>
         )}
 
-        {player && player.approved && open && (
+        {player && player.approved && player.blocked && open && (
+          <div className="text-sm px-4 py-3 rounded-xl mb-4 text-center" style={{ background: "#F3E3BF", color: RED, border: `1px solid ${GOLD}` }}>{ERRORS.blocked}</div>
+        )}
+
+        {player && player.approved && !player.blocked && open && (
           <div className="rounded-2xl p-5 mb-4 shadow-xl" style={{ background: CREAM, border: `1px solid ${GOLD}66` }}>
             <div className="text-sm font-medium mb-3 text-center" style={{ fontFamily: SERIF, color: RED }}>Nhập từ khoá {LEN} ký tự</div>
             <div className="flex gap-1.5 justify-center mb-3 cursor-text" onClick={() => inputRef.current?.focus()}
