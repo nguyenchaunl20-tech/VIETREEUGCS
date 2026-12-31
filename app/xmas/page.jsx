@@ -183,7 +183,7 @@ export default function XmasCalendarPage() {
     fetch("/api/public/data").then((r) => r.json()).then((d) => d?.settings && setSettings(d.settings)).catch(() => {});
     fetch("/api/public/xmas?action=calendar").then((r) => r.json()).then((j) => {
       // Ô nào trong sheet đang trống / sai định dạng ngày thì giữ giá trị mặc định
-      if (j?.ok && j.missions?.length) setCal({ ...FALLBACK, ...Object.fromEntries(Object.entries(j).filter(([, v]) => v !== "" && v != null)) });
+      if (j?.ok && j.missions?.length) { const merged = { ...FALLBACK, ...Object.fromEntries(Object.entries(j).filter(([, v]) => v !== "" && v != null)) }; merged.missions = merged.missions.map((m) => { const f = FALLBACK.missions.find((x) => x.no === m.no); return f ? { ...m, how: f.how } : m; }); setCal(merged); }
     }).catch(() => {});
     const saved = readStore();
     if (saved?.code && saved?.pin) { setCodeInput(saved.code); loadMe(saved.code, saved.pin); }
