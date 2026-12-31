@@ -25,11 +25,11 @@ const FALLBACK = {
   start: "2026-12-17", end: "2026-12-29", regDeadline: "2026-12-18", finalCheck: "2026-12-30",
   draw: "2026-12-31", drawTime: "12:00 trưa", gameStart: "2026-12-19", gameEnd: "2026-12-29", special: "VIETREE's Christmas Treasure",
   missions: [
-    { no: 1, name: "1. Santa's Follow", desc: "Follow 4 tài khoản Threads + 4 tài khoản Instagram của GOODAL, CLIO, NUMBUZIN, VIETREE.", open: "2026-12-17", time: "", phieu: 1, how: "3 ảnh follow Threads VIETREE có số follow đẹp nhất – BTC chọn", prizes: ["CLIO Butter Balm Crayon", "fwee 3D Voluming Gloss", "PERIPERA Ink Airy Velvet"] },
-    { no: 2, name: "2. Christmas Deal Hunter", desc: "Bình luận bài deal theo hướng dẫn của Vietree.", open: "2026-12-19", time: "", phieu: 2, how: "3 bình luận nhiều tương tác nhất (like + comment)", prizes: ["Tage Cica-Tree Cooling Jelly to Foam Cleanser", "fwee Blurry Smoothie Tinted Lip Balm & Túi đựng mỹ phẩm CLIO", "PERIPERA Mood Glowy Tint Key & Túi đựng mỹ phẩm CLIO"] },
-    { no: 3, name: "3. Santa's Comment", desc: "Bình luận bài Threads theo hướng dẫn của Vietree.", open: "2026-12-23", time: "Tối", phieu: 3, how: "3 bình luận nhiều tương tác nhất (like + comment)", prizes: ["numbuzin No.1 Cream & 2 mặt nạ GOODAL Vita-C", "PERIPERA Heart Pocket", "PERIPERA Ink Airy Velvet & Túi đựng mỹ phẩm CLIO"] },
-    { no: 4, name: "4. Christmas Sharing", desc: "Chia sẻ bài viết theo hướng dẫn của Vietree trên Threads.", open: "2026-12-25", time: "", phieu: 4, how: "3 bài chia sẻ nhiều tương tác nhất (like + comment)", prizes: ["MENOKIN 30 Seconds Quick Bubble Mask", "GOODAL Green Tangerine Vita C Dark Spot Care Serum Alpha", "GOODAL Green Tangerine Vita C Dark Spot Care Cream Alpha"] },
-    { no: 5, name: "5. Beauty Christmas Talk", desc: "Tạo chủ đề thảo luận về làm đẹp trên Threads.", open: "2026-12-28", time: "", phieu: 5, how: "3 bài tạo chủ đề nhiều tương tác nhất (like + comment)", prizes: ["CLIO Pro Eye Palette Air", "numbuzin No.3 No Filter Tone-Up Sun Serum", "fwee All-Day Cover Black Cushion"] },
+    { no: 1, name: "1. Santa's Follow", desc: "Follow 4 tài khoản Threads + 4 tài khoản Instagram của GOODAL, CLIO, NUMBUZIN, VIETREE.", open: "2026-12-17", time: "", phieu: 1, how: "3 ảnh follow Threads VIETREE có số follow đẹp nhất – BTC chọn · Quyết định cuối cùng thuộc về BTC", prizes: ["CLIO Butter Balm Crayon", "fwee 3D Voluming Gloss", "PERIPERA Ink Airy Velvet"] },
+    { no: 2, name: "2. Christmas Deal Hunter", desc: "Bình luận bài deal theo hướng dẫn của Vietree.", open: "2026-12-19", time: "", phieu: 2, how: "3 bình luận nhiều tương tác nhất (like + comment) · chỉ tính tương tác hợp lệ (không spam, không buff/mua tim, không xin tim/tim chéo) · Quyết định cuối cùng thuộc về BTC", prizes: ["Tage Cica-Tree Cooling Jelly to Foam Cleanser", "fwee Blurry Smoothie Tinted Lip Balm & Túi đựng mỹ phẩm CLIO", "PERIPERA Mood Glowy Tint Key & Túi đựng mỹ phẩm CLIO"] },
+    { no: 3, name: "3. Santa's Comment", desc: "Bình luận bài Threads theo hướng dẫn của Vietree.", open: "2026-12-23", time: "Tối", phieu: 3, how: "3 bình luận nhiều tương tác nhất (like + comment) · chỉ tính tương tác hợp lệ (không spam, không buff/mua tim, không xin tim/tim chéo) · Quyết định cuối cùng thuộc về BTC", prizes: ["numbuzin No.1 Cream & 2 mặt nạ GOODAL Vita-C", "PERIPERA Heart Pocket", "PERIPERA Ink Airy Velvet & Túi đựng mỹ phẩm CLIO"] },
+    { no: 4, name: "4. Christmas Sharing", desc: "Chia sẻ bài viết theo hướng dẫn của Vietree trên Threads.", open: "2026-12-25", time: "", phieu: 4, how: "3 bài chia sẻ nhiều tương tác nhất (like + comment) · chỉ tính tương tác hợp lệ (không spam, không buff/mua tim, không xin tim/tim chéo) · Quyết định cuối cùng thuộc về BTC", prizes: ["MENOKIN 30 Seconds Quick Bubble Mask", "GOODAL Green Tangerine Vita C Dark Spot Care Serum Alpha", "GOODAL Green Tangerine Vita C Dark Spot Care Cream Alpha"] },
+    { no: 5, name: "5. Beauty Christmas Talk", desc: "Tạo chủ đề thảo luận về làm đẹp trên Threads.", open: "2026-12-28", time: "", phieu: 5, how: "3 bài tạo chủ đề nhiều tương tác nhất (like + comment) · chỉ tính tương tác hợp lệ (không spam, không buff/mua tim, không xin tim/tim chéo) · Quyết định cuối cùng thuộc về BTC", prizes: ["CLIO Pro Eye Palette Air", "numbuzin No.3 No Filter Tone-Up Sun Serum", "fwee All-Day Cover Black Cushion"] },
   ],
 };
 
@@ -102,9 +102,10 @@ function RULES(cal) {
         "NV2 – NV5: xếp hạng theo tổng tương tác = LIKE + COMMENT của bài / bình luận bạn nộp (không tính lượt chia sẻ). Cao nhất nhận Giải 1, tiếp theo Giải 2, Giải 3.",
         "NV1: BTC chọn 3 ảnh chụp SỐ NGƯỜI THEO DÕI Threads VIETREE đẹp nhất.",
         "Quà đặc biệt: người ĐẦU TIÊN đoán đúng từ khoá bí mật 6 ký tự trong game đoán chữ.",
+        "Chỉ tính tương tác hợp lệ: tim + trả lời thật, phát sinh trước 23:59 ngày 29/12. Không spam, không buff/mua tim, không xin tim hay tim chéo, không dùng tài khoản ảo – bài vi phạm sẽ bị loại.",
         "Một bạn có thể nhận nhiều giải.",
         `BTC kiểm tra follow lần cuối ngày ${D("finalCheck")}, bỏ follow sẽ không được xét quà.`,
-        "Kết quả cuối cùng do BTC quyết định.",
+        "Quyết định cuối cùng thuộc về BTC.",
       ] },
     ],
     [
@@ -115,7 +116,7 @@ function RULES(cal) {
       { t: "Công bố & nhận quà", items: [
         `Công bố kết quả lúc ${drawTxt} trong nhóm Zalo người chơi và trên kênh TikTok VIETREE.`,
         "BTC liên hệ người trúng giải qua Zalo / email đã đăng ký để xác nhận thông tin nhận quà.",
-        "Kết quả cuối cùng do BTC quyết định.",
+        "Quyết định cuối cùng thuộc về BTC.",
       ] },
     ],
   ];
